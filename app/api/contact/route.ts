@@ -13,25 +13,21 @@ export async function POST(request: Request) {
             );
         }
 
-        // Create a transporter
-        // NOTE: You need to add EMAIL_USER and EMAIL_PASS to your .env file
-        // For Gmail, use an App Password, not your regular password
+       
         const transporter = nodemailer.createTransport({
             host: 'smtp.gmail.com',
             port: 465,
             secure: true,
             auth: {
                 user: process.env.EMAIL_USER,
-                // Remove spaces from App Password just in case user copied them
                 pass: process.env.EMAIL_PASS?.replace(/\s+/g, ''),
             },
         });
 
-        // Email options
         const mailOptions = {
             from: process.env.EMAIL_USER,
-            to: process.env.EMAIL_USER, // Send to yourself
-            replyTo: email, // Allow replying to the user
+            to: process.env.EMAIL_USER, 
+            replyTo: email, 
             subject: `Portfolio Contact: Message from ${name}`,
             text: `
 Name: ${name}

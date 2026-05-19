@@ -8,34 +8,19 @@ interface OverlayProps {
 }
 
 export default function Overlay({ isLoaded = true }: OverlayProps) {
-    // Track scroll progress of THIS specific container (500vh)
-    // 0 = Start of video sequence
-    // 1 = End of video sequence (right before Projects)
+    
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end end"]
     });
 
-    // Parallax transforms - SEQUENTIAL & LONGER VISIBILITY
-
-    // Section 1: Intro
-    // Visible 0 -> 0.25 (1.25 screens)
-    // Fades out 0.25 -> 0.35
     const y1 = useTransform(scrollYProgress, [0, 0.35], [0, -50]);
     const opacity1 = useTransform(scrollYProgress, [0, 0.25, 0.35], [1, 1, 0]);
 
-    // Section 2: Role
-    // Fades in 0.35 -> 0.45
-    // Visible 0.45 -> 0.65 (Visible for ~1 screen)
-    // Fades out 0.65 -> 0.75
     const y2 = useTransform(scrollYProgress, [0.35, 0.75], [100, -100]);
     const opacity2 = useTransform(scrollYProgress, [0.35, 0.45, 0.65, 0.75], [0, 1, 1, 0]);
 
-    // Section 3: Philosophy
-    // Fades in earlier (0.7) to ensure it's seen
-    // Visible (0.8 -> 0.95)
-    // Fades out strictly before 1.0 (at 0.98) to avoid overlap with Projects
     const y3 = useTransform(scrollYProgress, [0.75, 1], [100, -50]);
     const opacity3 = useTransform(scrollYProgress, [0.75, 0.85, 0.98, 1], [0, 1, 1, 0]);
 
@@ -59,8 +44,6 @@ export default function Overlay({ isLoaded = true }: OverlayProps) {
                 </motion.div>
             </div>
 
-            {/* Section 2: Role */}
-            {/* Positioned at ~55% of 500vh to align with scroll visibility */}
             <div className="absolute top-[55%] w-full flex items-center justify-start px-8 md:px-24">
                 <motion.div style={{ y: y2, opacity: opacity2 }} className="max-w-2xl">
                     <h2 className="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-xl">
@@ -73,8 +56,6 @@ export default function Overlay({ isLoaded = true }: OverlayProps) {
                 </motion.div>
             </div>
 
-            {/* Section 3: Philosophy */}
-            {/* Positioned at 80% to match extended visibility window */}
             <div className="absolute top-[80%] w-full flex items-center justify-end px-8 md:px-24">
                 <motion.div style={{ y: y3, opacity: opacity3 }} className="max-w-2xl text-right">
                     <h2 className="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-xl">

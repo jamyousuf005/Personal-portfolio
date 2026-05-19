@@ -12,7 +12,7 @@ export default function Projects({ projects }: ProjectsProps) {
     if (!projects || projects.length === 0) return null;
 
     return (
-        <section id="projects" className="relative z-20 bg-[#121212] py-32 px-4 md:px-12 text-white">
+        <section id="projects" className="relative z-20 bg-transparent py-32 px-4 md:px-12 text-white">
             <div className="max-w-7xl mx-auto">
                 <motion.h2
                     initial={{ opacity: 0, y: 50 }}
@@ -61,7 +61,7 @@ export default function Projects({ projects }: ProjectsProps) {
                                 {(project.topics && project.topics.length > 0) ? (
                                     <div className="flex flex-wrap gap-2 mb-6">
                                         {project.topics.slice(0, 5).map(topic => (
-                                            <span key={topic} className="text-[10px] uppercase tracking-wider font-semibold px-2 py-1 bg-blue-500/10 text-blue-400 rounded-md">
+                                            <span key={topic} className="text-[10px] uppercase tracking-wider font-semibold px-2 py-1 bg-transparent text-blue-400 rounded-md">
                                                 {topic}
                                             </span>
                                         ))}

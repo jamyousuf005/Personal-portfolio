@@ -43,7 +43,7 @@ export default function Contact() {
     };
 
     return (
-        <section id="contact" className="py-24 px-4 md:px-12 bg-[#121212] flex justify-center items-center min-h-screen relative z-20">
+        <section id="contact" className="py-24 px-4 md:px-12 bg-transparent flex justify-center items-center min-h-screen relative z-20">
             <div className="max-w-7xl w-full mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}

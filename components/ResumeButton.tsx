@@ -8,8 +8,6 @@ export default function ResumeButton() {
     const [isVisible, setIsVisible] = useState(false);
 
     useMotionValueEvent(scrollY, "change", (latest) => {
-        // Show button after scrolling past roughly 700vh (close to end of canvas/start of projects)
-        // Hero section is 800vh.
         if (latest > window.innerHeight * 7) {
             setIsVisible(true);
         } else {
@@ -28,8 +26,8 @@ export default function ResumeButton() {
             className="fixed bottom-6 right-6 z-50 pointer-events-auto"
         >
             <a
-                href="/Jam_Yousuf.pdf"
-                download="Jam_Yousuf_Resume.pdf"
+                href="/Jam Yousuf.pdf"
+                download="Jam Yousuf_Resume.pdf"
                 className="flex items-center gap-2 px-4 py-2 bg-white text-black rounded-full font-bold shadow-lg hover:scale-105 transition-transform duration-300 cursor-pointer text-sm"
             >
                 <span>Download Resume</span>

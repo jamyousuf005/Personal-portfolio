@@ -36,7 +36,7 @@ export default async function Home() {
   }
 
   return (
-    <main className="bg-[#121212] min-h-screen">
+    <main className="bg-transparent min-h-screen">
       <Navbar />
 
       {/* Hero Section with ScrollyCanvas and Overlay */}
