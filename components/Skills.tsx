@@ -33,7 +33,7 @@ const skills = [
 
 const Skills = () => {
     return (
-        <section id="skills" className="relative z-20 bg-transparent py-32 px-4 md:px-12 text-white">
+        <section id="skills" className="relative z-20 bg-black py-32 px-4 md:px-12 text-white">
             <div className="max-w-7xl mx-auto">
                 <motion.h2
                     whileInView={{ opacity: 1, y: 0 }}

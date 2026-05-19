@@ -3,7 +3,7 @@ import React from "react";
 
 const Achievements = () => {
     return (
-        <section id="achievements" className="relative z-20 py-20 bg-transparent text-white">
+        <section id="achievements" className="relative z-20 py-20 bg-black text-white">
             <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
                 <h2 className="text-4xl font-bold mb-12 text-center">
                     Achievements

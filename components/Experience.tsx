@@ -23,7 +23,7 @@ const experiences = [
 
 export default function Experience() {
     return (
-        <section id="experience" className="relative z-20 bg-transparent py-24 px-4 md:px-12 text-white border-t border-white/5">
+        <section id="experience" className="relative z-20 bg-black py-24 px-4 md:px-12 text-white border-t border-white/5">
             <div className="max-w-7xl mx-auto">
                 <motion.h2
                     initial={{ opacity: 0, y: 50 }}
