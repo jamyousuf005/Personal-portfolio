@@ -12,7 +12,7 @@ export default function Projects({ projects }: ProjectsProps) {
     if (!projects || projects.length === 0) return null;
 
     return (
-        <section id="projects" className="relative z-20 bg-transparent py-32 px-4 md:px-12 text-white">
+        <section id="projects" className="relative z-20 bg-black py-32 px-4 md:px-12 text-white">
             <div className="max-w-7xl mx-auto">
                 <motion.h2
                     initial={{ opacity: 0, y: 50 }}
