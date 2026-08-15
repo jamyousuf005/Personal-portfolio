@@ -1,71 +1,121 @@
 "use client";
 
-import React from 'react'
-import { RiFirebaseFill, RiJavascriptFill, RiReactjsFill, RiNodejsLine } from 'react-icons/ri'
-import { TbBrandTailwind, TbBrandNextjs, TbBrandTypescript, TbBrandMongodb } from 'react-icons/tb'
-import { motion } from 'framer-motion'
-import { RxFramerLogo } from 'react-icons/rx'
+import React from 'react';
+import { motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
 
-const iconVariants = (duration: number) => ({
-    initial: { y: -10 },
-    animate: {
-        y: [10, -10],
-        transition: {
-            duration: duration,
-            ease: "linear" as const,
-            repeat: Infinity,
-            repeatType: "reverse" as const,
-        }
-    }
-})
+const IconCloud = dynamic(
+  () => import('@/components/ui/interactive-icon-cloud').then((mod) => mod.IconCloud),
+  { ssr: false }
+);
 
-const skills = [
-    { name: "React", Icon: RiReactjsFill, color: "text-cyan-400", duration: 2.5 },
-    { name: "Next.js", Icon: TbBrandNextjs, color: "text-white", duration: 3 },
-    { name: "JavaScript", Icon: RiJavascriptFill, color: "text-yellow-300", duration: 5 },
-    { name: "TypeScript", Icon: TbBrandTypescript, color: "text-blue-500", duration: 2 },
-    { name: "Node.js", Icon: RiNodejsLine, color: "text-green-500", duration: 3.5 },
-    { name: "MongoDB", Icon: TbBrandMongodb, color: "text-green-500", duration: 5.5 },
-    { name: "Framer Motion", Icon: RxFramerLogo, color: "text-white", duration: 6 },
-    { name: "Tailwind CSS", Icon: TbBrandTailwind, color: "text-cyan-400", duration: 4 },
-    { name: "Firebase", Icon: RiFirebaseFill, color: "text-yellow-400", duration: 4.5 },
+// Tech skill slugs matching Jam Muhammad Yousuf's resume
+const resumeSkillSlugs = [
+  "javascript",
+  "typescript",
+  "react",
+  "nextdotjs",
+  "tailwindcss",
+  "flutter",
+  "nodedotjs",
+  "express",
+  "nestjs",
+  "jsonwebtokens",
+  "postgresql",
+  "mongodb",
+  "mysql",
+  "drizzle",
+  "git",
+  "github",
+  "docker",
+  "swagger",
+  "vercel",
+  "html5",
+  "css3",
+  "supabase",
+  "socketdotio",
+  "amazonwebservices"
+];
+
+const skillCategories = [
+  {
+    title: "Languages & Core",
+    skills: ["JavaScript", "TypeScript", "HTML5", "CSS3"]
+  },
+  {
+    title: "Frontend",
+    skills: ["React.js", "Next.js", "Tailwind CSS", "Framer Motion", "Flutter"]
+  },
+  {
+    title: "Backend & APIs",
+    skills: ["Node.js", "Express.js", "NestJS", "REST APIs", "JWT", "RBAC", "Socket.IO"]
+  },
+  {
+    title: "Databases & ORMs",
+    skills: ["PostgreSQL", "MongoDB", "MySQL", "Drizzle ORM", "Supabase"]
+  },
+  {
+    title: "DevOps & Tools",
+    skills: ["Git", "GitHub", "Docker", "Swagger", "Vercel", "AWS"]
+  }
 ];
 
 const Skills = () => {
     return (
-        <section id="skills" className="relative z-20 bg-black py-32 px-4 md:px-12 text-white">
+        <section id="skills" className="relative z-20 bg-black py-28 px-4 md:px-12 text-white border-t border-white/5">
             <div className="max-w-7xl mx-auto">
                 <motion.h2
+                    initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    initial={{ opacity: 0, y: -100 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 1.5 }}
-                    className='text-4xl md:text-6xl font-bold mb-16 text-center'>Technologies</motion.h2>
+                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                    className="text-4xl md:text-6xl font-bold mb-12 text-center"
+                >
+                    Technical Skills & Technologies
+                </motion.h2>
 
-                <motion.div
-                    whileInView={{ opacity: 1, x: 0 }}
-                    initial={{ opacity: 0, x: -100 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.5 }}
-                    className='flex flex-wrap items-center justify-center gap-8'>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    {/* Interactive 3D Icon Cloud */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                        className="lg:col-span-6 relative flex items-center justify-center overflow-hidden p-4 bg-transparent border-0 shadow-none"
+                    >
+                        <div className="w-full max-w-lg">
+                            <IconCloud iconSlugs={resumeSkillSlugs} />
+                        </div>
+                    </motion.div>
 
-                    {skills.map((skill, index) => (
-                        <motion.div
-                            key={index}
-                            initial="initial"
-                            animate="animate"
-                            variants={iconVariants(skill.duration)}
-                            className='p-4 border-4 border-neutral-800 rounded-2xl flex flex-col items-center gap-2 min-w-[120px] bg-[#1c1c1c] hover:bg-neutral-800/50 transition-colors'
-                        >
-                            <skill.Icon className={`text-7xl ${skill.color}`} />
-                            <span className="text-sm font-medium text-gray-300 mt-2">{skill.name}</span>
-                        </motion.div>
-                    ))}
-
-                </motion.div>
+                    {/* Skill Categories & Badges */}
+                    <motion.div
+                        initial={{ opacity: 0, x: 40 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        className="lg:col-span-6 space-y-6"
+                    >
+                        {skillCategories.map((category, idx) => (
+                            <div key={idx} className="bg-[#1c1c1c] p-6 rounded-2xl border border-white/10 hover:border-blue-500/30 transition-colors">
+                                <h3 className="text-xl font-semibold mb-3 text-blue-400">{category.title}</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {category.skills.map((skill, sIdx) => (
+                                        <span
+                                            key={sIdx}
+                                            className="px-3 py-1.5 bg-white/5 border border-white/10 text-gray-300 text-xs font-medium rounded-lg hover:border-blue-500/40 hover:text-white hover:bg-blue-500/10 transition-all duration-200"
+                                        >
+                                            {skill}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </motion.div>
+                </div>
             </div>
         </section>
-    )
-}
+    );
+};
 
-export default Skills
+export default Skills;

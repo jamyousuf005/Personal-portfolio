@@ -11,7 +11,7 @@ import Contact from "@/components/Contact";
 import ResumeButton from "@/components/ResumeButton";
 import { getPinnedProjects } from "@/lib/github";
 
-// export const revalidate = 60; // Removed for real-time updates
+export const revalidate = 3600; // Cache and revalidate GitHub data every hour
 
 export default async function Home() {
   const pinnedProjects = await getPinnedProjects("jamyousuf005");

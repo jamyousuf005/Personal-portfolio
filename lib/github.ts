@@ -13,7 +13,7 @@ export interface ProjectData {
 export async function getPinnedProjects(username: string): Promise<ProjectData[]> {
     try {
         const response = await fetch(`https://github.com/${username}`, {
-            cache: 'no-store',
+            next: { revalidate: 3600 },
         });
 
         if (!response.ok) {
@@ -51,24 +51,34 @@ export async function getPinnedProjects(username: string): Promise<ProjectData[]
         const enhancedProjects = await Promise.all(
             projects.map(async (project) => {
                 try {
-                    const repoRes = await fetch(project.link, { cache: 'no-store' });
+                    const repoRes = await fetch(project.link, { next: { revalidate: 3600 } });
                     if (!repoRes.ok) return project;
                     const repoHtml = await repoRes.text();
                     const $repo = cheerio.load(repoHtml);
 
                     let website = '';
                     let repoDescription = project.description;
+                    
+                    // 1. Check GitHub sidebar About section for homepage link
+                    const sidebarLinks = $repo('.Layout-sidebar a[href^="http"]');
+                    sidebarLinks.each((_, el) => {
+                        const href = $repo(el).attr('href');
+                        if (href && !href.includes('github.com') && !website) {
+                            website = href;
+                        }
+                    });
+
+                    // 2. Fallback: Search README / main content for deployed hosting URLs if website is still empty
+                    if (!website) {
+                        const deployedAnchors = $repo('a[href*="vercel.app"], a[href*="netlify.app"], a[href*="github.io"], a[href*="render.com"], a[href*="onrender.com"], a[href*="surge.sh"]');
+                        if (deployedAnchors.length) {
+                            const href = deployedAnchors.first().attr('href');
+                            if (href) website = href;
+                        }
+                    }
+
                     const aboutArea = $repo('.Layout-sidebar .BorderGrid-row').first();
                     if (aboutArea.length) {
-                        // Website
-                        const anchors = aboutArea.find('a[href^="http"]');
-                        anchors.each((_, el) => {
-                            const href = $repo(el).attr('href');
-                            if (href && !href.includes('github.com') && !website) {
-                                website = href;
-                            }
-                        });
-
                         // Description (usually the first text or paragraph in the about area)
                         const pDesc = aboutArea.find('p.f4');
                         if (pDesc.length) {
@@ -77,12 +87,26 @@ export async function getPinnedProjects(username: string): Promise<ProjectData[]
                         }
                     }
 
-                    // Scrape topics
-                    const topics: string[] = [];
-                    $repo('.topic-tag').each((_, el) => {
+                    // Scrape all topics & languages mentioned on GitHub
+                    const topicsSet = new Set<string>();
+
+                    if (project.language) {
+                        topicsSet.add(project.language);
+                    }
+
+                    $repo('.topic-tag, a[data-ga-click*="topic"]').each((_, el) => {
                         const topic = $repo(el).text().trim();
-                        if (topic) topics.push(topic);
+                        if (topic) topicsSet.add(topic);
                     });
+
+                    $repo('.Layout-sidebar a[href*="/search?l="], .Layout-sidebar .BorderGrid-row:contains("Languages") span.text-bold').each((_, el) => {
+                        const lang = $repo(el).text().trim();
+                        if (lang && !lang.includes('%') && lang.length < 30) {
+                            topicsSet.add(lang);
+                        }
+                    });
+
+                    const topics = Array.from(topicsSet);
 
                     // Check for custom preview image in repo assets
                     // Try preview.png first, then preview.webp
@@ -96,12 +120,12 @@ export async function getPinnedProjects(username: string): Promise<ProjectData[]
 
                         try {
                             // Check png
-                            const pngRes = await fetch(pngUrl, { method: 'HEAD' });
+                            const pngRes = await fetch(pngUrl, { method: 'HEAD', next: { revalidate: 3600 } });
                             if (pngRes.ok) {
                                 imageUrl = pngUrl;
                             } else {
                                 // Check webp
-                                const webpRes = await fetch(webpUrl, { method: 'HEAD' });
+                                const webpRes = await fetch(webpUrl, { method: 'HEAD', next: { revalidate: 3600 } });
                                 if (webpRes.ok) {
                                     imageUrl = webpUrl;
                                 }

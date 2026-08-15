@@ -74,7 +74,7 @@ export default function Contact() {
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-400 font-medium mb-1">Email</p>
-                                        <a href="mailto:collabwithsunjay@gmail.com" className="text-lg text-white hover:text-blue-400 transition-colors font-medium break-all">
+                                        <a href="mailto:jamyousif18@gmail.com" className="text-lg text-white hover:text-blue-400 transition-colors font-medium break-all">
                                             jamyousif18@gmail.com
                                         </a>
                                     </div>
@@ -87,8 +87,8 @@ export default function Contact() {
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-400 font-medium mb-1">Phone</p>
-                                        <a href="tel:+923099030247" className="text-lg text-white hover:text-blue-400 transition-colors font-medium">
-                                            03318955679
+                                        <a href="tel:+923318955679" className="text-lg text-white hover:text-blue-400 transition-colors font-medium">
+                                            +92 331 8955679
                                         </a>
                                     </div>
                                 </div>
